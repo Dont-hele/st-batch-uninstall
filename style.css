@@ -1,0 +1,15 @@
+#st-batch-uninstall {
+  box-sizing: border-box; width: min(32rem, 94vw); max-height: 85dvh;
+  background: var(--SmartThemeBlurTintColor, #292929); background-color: var(--SmartThemeChatTintColor, #292929);
+  background-image: linear-gradient(var(--SmartThemeBlurTintColor, #292929), var(--SmartThemeBlurTintColor, #292929));
+  color: var(--SmartThemeBodyColor, white); border: 1px solid var(--SmartThemeBorderColor, #888);
+  border-radius: 12px; padding: 1rem; margin: auto; text-align: left;
+}
+#st-batch-uninstall[open] { display: flex; flex-direction: column; gap: .75rem; }
+#st-batch-uninstall::backdrop { background: rgb(0 0 0 / .65); }
+#st-batch-uninstall :is(h3,p) { margin: 0; }
+#st-batch-uninstall .sbu-list { overflow: auto; min-height: 0; }
+#st-batch-uninstall .sbu-list > * { display: flex; align-items: center; gap: .6rem; padding: .55rem .25rem; overflow-wrap: anywhere; border-bottom: 1px solid var(--SmartThemeBorderColor, #888); }
+#st-batch-uninstall footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+#st-batch-uninstall button, .extensions_info .sbu-open { width: auto; white-space: normal; }
+#st-batch-uninstall button:disabled { opacity: .5; }
