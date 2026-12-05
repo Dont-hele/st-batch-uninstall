@@ -13,3 +13,19 @@
 #st-batch-uninstall footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
 #st-batch-uninstall button, .extensions_info .sbu-open { width: auto; white-space: normal; }
 #st-batch-uninstall button:disabled { opacity: .5; }
+#st-batch-uninstall .sbu-status {
+  flex: none;
+  padding: .12em .45em;
+  border: 1px solid currentColor;
+  border-radius: .4em;
+  font-size: .85em;
+  line-height: 1.45;
+}
+#st-batch-uninstall .sbu-enabled {
+  color: var(--SmartThemeQuoteColor, currentColor);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+#st-batch-uninstall .sbu-disabled {
+  color: var(--SmartThemeEmColor, currentColor);
+  border-style: dashed;
+}

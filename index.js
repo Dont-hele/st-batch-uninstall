@@ -46,6 +46,14 @@ function describe(item) {
     return title + (item.type === 'global' ? '（全局，影响所有用户）' : '（当前用户）');
 }
 
+function statusBadge(item) {
+    const disabled = extensions.extension_settings.disabledExtensions.includes(item.name);
+    const badge = document.createElement('span');
+    badge.className = disabled ? 'sbu-status sbu-disabled' : 'sbu-status sbu-enabled';
+    badge.textContent = disabled ? '未启用' : '已启用';
+    return badge;
+}
+
 function showRows(lines) {
     list.replaceChildren(...lines.map(line => {
         const row = document.createElement('div');
@@ -60,7 +68,12 @@ function selectItems(items, selected = new Set()) {
     const review = button('', () => {
         const chosen = items.filter(item => selected.has(item));
         message.textContent = '确认删除以下 ' + chosen.length + ' 个扩展的安装目录？';
-        showRows(chosen.map(describe));
+        list.replaceChildren(...chosen.map(item => {
+            const row = document.createElement('div');
+            row.append(statusBadge(item), document.createTextNode(describe(item)));
+            return row;
+        }));
+        list.scrollTop = 0;
         actions.replaceChildren(button('返回修改', () => selectItems(items, selected)),
             button('确认卸载', () => run(chosen)));
     });
@@ -78,7 +91,7 @@ function selectItems(items, selected = new Set()) {
             else selected.delete(item);
             update();
         });
-        row.append(box, document.createTextNode(describe(item)));
+        row.append(box, statusBadge(item), document.createTextNode(describe(item)));
         return row;
     }));
     actions.replaceChildren(button('关闭', () => dialog.close()), review);
